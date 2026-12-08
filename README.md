@@ -1,16 +1,39 @@
-# React + Vite
+# Robot UI (`robot-control`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web-based control interface and telemetry dashboard for the [myRobotArm](https://github.com/metehanbucan/myRobotArm) robotic arm project, built with **React 19**, **Vite**, **Tailwind CSS v4**, and **Recharts**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Send waypoint motion sequences (`x`, `y`, `z`, gripper state) to the Python WebSocket backend (`ws://localhost:8765`)
+- Real-time visualization of computed joint torques ($\tau_1, \tau_2, \tau_3$) over time using **Recharts**
+- Live execution progress tracking during physical robot movement
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, Vite, Tailwind CSS v4
+- **Charts:** Recharts
+- **Icons:** Lucide React
+- **Backend:** [myRobotArm](https://github.com/metehanbucan/myRobotArm) (Python WebSocket server)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Clone the repository
+git clone https://github.com/metehanbucan/robot_ui.git
+cd robot_ui
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+Make sure the [myRobotArm](https://github.com/metehanbucan/myRobotArm) WebSocket server (`python server.py`) is running on `localhost:8765` to control the robot and receive telemetry data.
+
+### Build for Production
+
+```bash
+npm run build
+npm run preview
+```
